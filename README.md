@@ -44,8 +44,8 @@ From the enrolled list, make `students.csv` with exactly these headers:
 
 ```csv
 roll_no,name
-PhD24103,Partha Chowdhury
-MT24028,Chaitanya Ravindra Kulkarni
+CS21-014,Student1
+CS21-015,Student2
 ```
 
 Drop extra ERP columns (serial number, type, batch, term, grade). `roll_no` is the unique key.
@@ -68,6 +68,27 @@ Give each student **only their own** QR (`qr_codes/<ROLL>.png`, or print `print_
 If students join later, keep `tokens.csv`, add rows to `students.csv`, and run the script again. Existing roll numbers reuse their tokens; only new rolls get new QRs. Append the new rows to the Students tab and send QRs only to the new students.
 
 Do not commit `students.csv`, `tokens.csv`, `qr_codes/`, or `print_sheet.html` (they are gitignored).
+
+---
+
+## Optional: email QRs to students
+
+The scanner does not require email delivery. If you want to send one PDF QR to
+each student, the optional helpers in [`ops/`](ops/README.md) can rename the
+generated QR images, convert them to PDFs, and send them from Google Apps
+Script.
+
+Start with the normal QR-generation flow above: create a local `students.csv`,
+run `generate_qr.py`, and keep the generated `qr_codes/` folder local. Then
+follow the [optional email-QR guide](ops/README.md).
+
+> **Warning:** Keep `TEST_MODE = true` in `ops/Code.gs` until a dry run reports
+> `TEST OK` for every intended recipient. Change it to `false` only after you
+> have verified that each PDF is named `<email>.pdf` and the target sheet is
+> correct.
+
+Never commit `qr_codes/`, the student PDFs, `students.csv`, `tokens.csv`, or
+`ops/data.csv` when they contain real student data or email addresses.
 
 ---
 
